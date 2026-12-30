@@ -1,0 +1,215 @@
+export type Faq = { question: string; answer: string };
+export type Img = { url: string; alt: string };
+export type Variant = { id: string; label: string; price: number; mrp: number; stock: number; sku: string };
+export type Ingredient = { name: string; note: string };
+
+type Base = { id: string; createdAt?: string; updatedAt?: string };
+type Seo = { seoTitle: string; seoDescription: string };
+
+export type Product = Base & Seo & {
+  slug: string;
+  name: string;
+  hindiName: string;
+  subtitle: string;
+  status: "active" | "draft";
+  category: string;
+  concerns: string[];
+  variants: Variant[];
+  images: Img[];
+  shortDescription: string;
+  description: string;
+  benefits: string[];
+  ingredients: Ingredient[];
+  dosage: string;
+  precautions: string;
+  storage: string;
+  form: string;
+  manufacturer: string;
+  licenceNo: string;
+  countryOfOrigin: string;
+  isBestseller: boolean;
+  isNew: boolean;
+  isDeal: boolean;
+  sortOrder: number;
+  faqs: Faq[];
+  related: string[];
+  ratingAvg?: number;
+  ratingCount?: number;
+};
+
+export type Collection = Base & Seo & {
+  slug: string;
+  name: string;
+  tagline: string;
+  intro: string;
+  body: string;
+  image: string;
+  color: string;
+  active: boolean;
+  sortOrder: number;
+  faqs: Faq[];
+};
+
+export type Banner = Base & {
+  placement: "hero" | "promo";
+  eyebrow: string;
+  title: string;
+  text: string;
+  ctaLabel: string;
+  ctaHref: string;
+  image: string;
+  mobileImage: string;
+  alt: string;
+  background: string;
+  textTone: "dark" | "light";
+  active: boolean;
+  sortOrder: number;
+  startsAt: string;
+  endsAt: string;
+};
+
+export type Coupon = Base & {
+  code: string;
+  description: string;
+  kind: "percent" | "flat" | "shipping";
+  value: number;
+  maxDiscount: number;
+  minOrder: number;
+  categories: string[];
+  auto: boolean;
+  active: boolean;
+  startsAt: string;
+  endsAt: string;
+  usageLimit: number;
+  perPhoneLimit: number;
+  usedCount?: number;
+};
+
+export type Post = Base & Seo & {
+  slug: string;
+  title: string;
+  excerpt: string;
+  body: string;
+  cover: string;
+  coverAlt: string;
+  category: string;
+  tags: string[];
+  author: string;
+  reviewer: string;
+  status: "published" | "draft";
+  publishedAt: string;
+  products: string[];
+  faqs: Faq[];
+};
+
+export type Page = Base & Seo & {
+  slug: string;
+  title: string;
+  intro: string;
+  image: string;
+  body: string;
+  active: boolean;
+  footerGroup: "none" | "company" | "policies";
+  sortOrder: number;
+};
+
+export type SiteFaq = Base & { question: string; answer: string; group: string; onHome: boolean; active: boolean; sortOrder: number };
+export type Review = Base & {
+  product: string;
+  name: string;
+  city: string;
+  rating: number;
+  title: string;
+  text: string;
+  status: "pending" | "approved" | "rejected";
+  verified: boolean;
+};
+export type Redirect = Base & { from: string; to: string };
+export type Enquiry = Base & {
+  type: "contact" | "consult";
+  name: string;
+  phone: string;
+  email: string;
+  topic: string;
+  message: string;
+  status: "new" | "contacted" | "closed";
+  adminNote: string;
+};
+export type Subscriber = Base & { email: string };
+
+export type OrderItem = { slug: string; variantId: string; name: string; label: string; price: number; mrp: number; qty: number; image: string };
+export type OrderStatus = "new" | "confirmed" | "packed" | "shipped" | "delivered" | "cancelled" | "returned";
+export type Order = Base & {
+  number: string;
+  token: string;
+  status: OrderStatus;
+  paid: boolean;
+  paymentMethod: "cod" | "confirm";
+  items: OrderItem[];
+  customer: { name: string; phone: string; email: string; address: string; landmark: string; city: string; state: string; pincode: string };
+  note: string;
+  subtotal: number;
+  discount: number;
+  couponCode: string;
+  shipping: number;
+  codFee: number;
+  total: number;
+  courier: string;
+  trackingNo: string;
+  trackingUrl: string;
+  adminNote: string;
+  restocked: boolean;
+  timeline: { status: string; at: string; by: string }[];
+};
+
+export type HomeSection = { key: string; title: string; text: string; enabled: boolean };
+export type Settings = {
+  brandName: string;
+  legalName: string;
+  logo: string;
+  tagline: string;
+  phone: string;
+  phoneAlt: string;
+  whatsapp: string;
+  email: string;
+  hours: string;
+  street: string;
+  city: string;
+  state: string;
+  pincode: string;
+  mapUrl: string;
+  announcements: string[];
+  usps: { title: string; text: string }[];
+  homeHeading: string;
+  homeIntro: string;
+  homeSections: HomeSection[];
+  aboutTitle: string;
+  aboutText: string;
+  aboutImage: string;
+  freeShippingAbove: number;
+  shippingFee: number;
+  codEnabled: boolean;
+  codFee: number;
+  codMaxOrder: number;
+  confirmEnabled: boolean;
+  ordersPaused: boolean;
+  pausedMessage: string;
+  deliveryEstimate: string;
+  returnDays: number;
+  licenceNo: string;
+  gstin: string;
+  fssai: string;
+  grievanceName: string;
+  grievanceEmail: string;
+  footerNote: string;
+  instagram: string;
+  facebook: string;
+  youtube: string;
+  seoTitle: string;
+  seoDescription: string;
+  ogImage: string;
+  googleVerification: string;
+  bingVerification: string;
+  gaId: string;
+  allowIndexing: boolean;
+};
